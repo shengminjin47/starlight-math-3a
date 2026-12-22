@@ -1,6 +1,6 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星光数学 · 三年级上册</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鸿佳数学 · 三年级上册</title>
 <style>body{margin:0;display:grid;min-height:100dvh;place-items:center;text-align:center;background:radial-gradient(ellipse at bottom,#235470,#101935);color:#fff2c8;font:16px system-ui}progress{width:70vw;max-width:360px;accent-color:#ffcd61;height:18px}button{border:0;border-radius:24px;background:#ffc55c;padding:12px 24px;color:#403218;font-size:17px}small{color:#cde5f9}</style>
-<main><div style="font-size:46px;color:#ffcd61">✦</div><h1>星光数学</h1><small>三年级 · 上册</small><p id="msg">小林正在整理书包…</p><progress value="0" max="2060742"></progress><p><button hidden>继续加载</button></p></main>
+<main><div style="font-size:46px;color:#ffcd61">✦</div><h1>鸿佳数学</h1><small>三年级 · 上册</small><p id="msg">小林正在整理书包…</p><progress value="0" max="2097121"></progress><p><button hidden>继续加载</button></p></main>
 <script>
 const bar=document.querySelector('progress'),msg=document.querySelector('#msg'),retry=document.querySelector('button'), data=new Uint8Array(bar.max),missing=new Set();
 for(let i=0;i<data.length;i+=196608)missing.add(i);
@@ -11,7 +11,7 @@ async function pull(){
 while(queue.length){
 const i=queue.shift(),end=Math.min(i+196608,data.length),c=new AbortController(),tm=setTimeout(()=>c.abort(),35000);
 try{
-const r=await fetch('./book-v2.html',{headers:{Range:'bytes='+i+'-'+(end-1)},signal:c.signal});
+const r=await fetch('./book-v3.html',{headers:{Range:'bytes='+i+'-'+(end-1)},signal:c.signal});
 if(r.status!==206)throw Error();
 const b=new Uint8Array(await r.arrayBuffer());if(b.length!==end-i)throw Error();
 data.set(b,i);missing.delete(i);bar.value+=b.length;
@@ -24,5 +24,5 @@ await Promise.all(Array.from({length:8},pull));queue.push(...missing)
 if(missing.size){msg.textContent='网络有点慢，已保留加载进度';retry.hidden=false;return}
 document.open();document.write(new TextDecoder().decode(data));document.close()
 }
-retry.onclick=load;load().catch(()=>location.replace('./book-v2.html'))
+retry.onclick=load;load().catch(()=>location.replace('./book-v3.html'))
 </script></html>
