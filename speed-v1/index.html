@@ -18,7 +18,7 @@
 #beginnerGuide .guideActions{justify-content:space-between}
 #beginnerGuide #skipGuide,#beginnerGuide #guidePrev{background:#e4ecdf;color:#25465a}
 #guideNavigation{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:18px}
-#beginnerGuide button[hidden],#guideNavigation[hidden]{display:none}
+#beginnerGuide [hidden]{display:none!important}
 #unitReview{padding:0 18px 20px;width:min(560px,94vw);border-radius:20px;background:#fff8e6;color:#1b3e55}
 #unitReview h2{font-size:20px;margin:0}
 #unitReview .reviewChoices{display:grid;gap:8px}
@@ -359,7 +359,7 @@ header #openAdventure b{font-size:15px;letter-spacing:0}#openAdventure em{font-s
 <p id="guideStep" aria-live="polite"></p>
 <h3 id="guideAction"></h3>
 <p id="guideDescription"></p>
-<div class="guideActions"><button id="skipGuide" type="button">跳过</button><button id="guideStepBack" type="button" hidden>上一步</button><button id="guideNext" type="button">下一步 ›</button></div>
+<div class="guideActions" id="guideProgressActions"><button id="skipGuide" type="button">跳过</button><button id="guideStepBack" type="button" hidden>上一步</button><button id="guideNext" type="button">下一步 ›</button></div>
 <div id="guideNavigation" hidden><button id="guidePrev" type="button">上一步</button><button id="tryAdventure" type="button">去冒险 ›</button><button id="beginReading" type="button">开始读书</button></div>
 </dialog>
 <dialog id="unitReview" aria-labelledby="reviewTitle">
@@ -3084,6 +3084,8 @@ function renderGuide(){
  $('guideAction').textContent=guideSteps[guideIndex][0];
  $('guideDescription').textContent=guideSteps[guideIndex][1];
  const final=guideIndex===guideSteps.length-1;
+ $('guideProgressActions').hidden=final;
+ $('skipGuide').hidden=final;
  $('guideNext').hidden=final;
  $('guideStepBack').hidden=final||guideIndex===0;
  $('guideNavigation').hidden=!final;
