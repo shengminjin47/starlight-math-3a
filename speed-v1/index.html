@@ -324,9 +324,252 @@ header #openAdventure b{font-size:15px;letter-spacing:0}#openAdventure em{font-s
 #contents #exit:before,#album #closeAlbum:before,#sourceDialog #closeSource:before{content:"‹";font:24px/1 sans-serif}
 #contents #exit:active,#album #closeAlbum:active,#sourceDialog #closeSource:active{background:#0b4644}
 @media(max-width:440px){#contents,#album,#sourceDialog{padding-inline:15px}#contents section b{font-size:15px}#contents section{gap:6px}}
+
+/* Keep the reading tools and progress separate at every viewport size. */
+#readerHeader {
+  --reader-border: #6b7f9a66;
+  --reader-surface: #17263a;
+  --reader-text: #f8edd6;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  justify-content: stretch;
+  gap: 6px;
+  padding: 8px max(12px, calc((100vw - 1100px) / 2)) 12px;
+  background: linear-gradient(180deg, #142136 0%, #142136ee 76%, #14213600 100%);
+  color: var(--reader-text);
+  letter-spacing: 0;
+  font-family: system-ui, sans-serif;
+}
+#readerHeader .readerToolbar {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  padding: 0 4px;
+}
+#readerHeader .readerBrand {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+  min-width: 0;
+}
+#readerHeader .readerBrand strong {
+  font: 780 21px/1.1 system-ui, sans-serif;
+  white-space: nowrap;
+  letter-spacing: .03em;
+}
+#readerHeader .readerBrand small {
+  border-left: 1px solid var(--reader-border);
+  padding-left: 10px;
+  color: #bac9da;
+  font-size: 12px;
+  white-space: nowrap;
+}
+#readerHeader .readerActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+}
+#readerHeader .readerActions button,
+#readerHeader .readerUtility button,
+#readerHeader #reviewCurrent {
+  flex: 0 0 auto;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #ece7da;
+  min-height: 36px;
+  padding: 5px 10px;
+  font: 650 13px/1.25 system-ui, sans-serif;
+  white-space: nowrap;
+}
+#readerHeader .readerActions button {
+  background: #26364c;
+  border-color: #56677c65;
+}
+#readerHeader .readerActions button:hover,
+#readerHeader .readerUtility button:hover,
+#readerHeader #reviewCurrent:hover {
+  background: #374c65;
+}
+#readerHeader .readerActions button[aria-pressed="true"] {
+  border-color: #e6c478aa;
+  color: #ffe3a1;
+  background: #76582b59;
+}
+#readerHeader #sound[aria-pressed="true"] {
+  border-color: #56677c65;
+  color: #ece7da;
+  background: #26364c;
+}
+#readerHeader #sound[aria-pressed="false"] { color: #c4cddd }
+#readerHeader #openAdventure {
+  outline: none;
+  min-width: 150px;
+  min-height: 45px;
+  padding: 4px 8px 4px 48px;
+  border: 1px solid #ffe29b;
+  border-radius: 9px;
+  background: #ffce70;
+  box-shadow: inset 0 -2px #ec9c4a;
+  white-space: nowrap;
+}
+#readerHeader #openAdventure:hover { transform: none; background: #ffdc89 }
+#readerHeader #openAdventure:after { display: none }
+#readerHeader #openAdventure b { font: 800 14px/1.1 system-ui, sans-serif }
+#readerHeader #openAdventure em { padding-top: 3px; font: 650 10px/1 system-ui, sans-serif }
+#readerHeader #openAdventure i { width: 20px; height: 20px; font-size: 10px; margin-left: 7px }
+#readerHeader #readingProgress {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  align-content: center;
+  gap: 4px 14px;
+  width: max-content;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+  border: 1px solid var(--reader-border);
+  border-radius: 10px;
+  padding: 5px 9px;
+  background: var(--reader-surface);
+  font-size: 12px;
+  cursor: default;
+}
+#readerHeader .readerProgressStats,
+#readerHeader .readerUtility,
+#readerHeader #unitCheckinRow {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+}
+#readerHeader .readerUtility { margin-left: 0 }
+#readerHeader #readingProgress #bookProgressLabel {
+  color: #fff0cd;
+  font-size: 12px;
+  font-weight: 750;
+}
+#readerHeader #readingProgress #bookProgress {
+  width: clamp(36px,6vw,85px);
+  height: 8px;
+  accent-color: #ffd079;
+}
+#readerHeader #checkinMarks { gap: 4px }
+#readerHeader #checkinMarks button {
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
+  border: 1px solid #6279916b;
+  border-radius: 7px;
+  background: #23364e;
+  color: #d4e0ec;
+}
+#readerHeader #checkinMarks button[data-done="true"] {
+  border-color: #f5d87c;
+  background: #e4b658;
+  color: #2a2216;
+}
+#readerHeader #checkinMarks button[aria-current="true"] {
+  border-color: #ffd284;
+  outline: 1px solid #ffd284;
+  outline-offset: 0;
+  color: #ffe6ab;
+}
+#readerHeader #checkinMarks button[data-done="true"][aria-current="true"] { color: #2a2216 }
+#readerHeader .readerUtility button,
+#readerHeader #reviewCurrent {
+  min-height: 28px;
+  padding: 3px 7px;
+  font-size: 12px;
+}
+#readerHeader #medals {
+  border-color: #e5ba7066;
+  background: #5b472e73;
+  color: #ffe7b3;
+}
+#readerHeader #accountEntry[hidden] { display: none }
+#readerHeader button:focus-visible { outline: 2px solid #ffdf9e; outline-offset: 2px }
+@media(max-width:990px) {
+  #readerHeader #readingProgress { justify-content: center; gap: 4px 10px }
+  #readerHeader .readerUtility { margin-left: 0 }
+}
+@media(max-width:740px) {
+  #readerHeader { gap: 5px; padding: 5px 8px 9px }
+  #readerHeader .readerToolbar {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "brand adventure" "tools tools";
+    gap: 5px 8px;
+    padding: 0 1px;
+  }
+  #readerHeader .readerBrand { grid-area: brand; gap: 6px }
+  #readerHeader .readerBrand strong { font-size: 16px }
+  #readerHeader .readerBrand small { padding-left: 6px; font-size: 10px }
+  #readerHeader .readerActions { grid-area: tools; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px }
+  #readerHeader .readerActions button { min-height: 28px; padding: 3px; font-size: 12px }
+  #readerHeader #openAdventure {
+    grid-area: adventure;
+    min-height: 36px;
+    min-width: 114px;
+    padding: 2px 5px 2px 37px;
+  }
+  #readerHeader #openAdventure b { font-size: 12px }
+  #readerHeader #openAdventure em { font-size: 9px; padding-top: 2px }
+  #readerHeader #openAdventure i { display: grid; width: 15px; height: 15px; font-size: 8px; margin-left: 3px }
+  #readerHeader #readingProgress { width: 100%; gap: 3px 8px; padding: 3px 5px }
+  #readerHeader .readerProgressStats,#readerHeader .readerUtility { gap: 4px }
+  #readerHeader #readingProgress #bookProgress { width: 40px }
+  #readerHeader #unitCheckinRow { flex-basis: 100%; justify-content: center; gap: 4px }
+  #readerHeader #checkinMarks { gap: 3px }
+  #readerHeader #checkinMarks button { width: 19px; height: 19px; min-width: 19px }
+  #readerHeader .readerUtility button,#readerHeader #reviewCurrent { min-height: 24px; padding: 2px 5px; font-size: 11px }
+}
+@media(max-width:360px) {
+  #readerHeader { padding-inline: 5px }
+  #readerHeader .readerBrand small { border: 0; padding-left: 0 }
+  #readerHeader #readingProgress #bookProgress { width: 31px }
+  #readerHeader #checkinMarks button { width: 17px; min-width: 17px }
+  #readerHeader #checkinMarks { gap: 2px }
+}
+@media(max-width:360px) and (max-height:700px) {
+  #readerHeader { gap: 4px; padding-block: 3px 6px }
+  #readerHeader .readerToolbar { gap: 3px 6px }
+  #readerHeader #openAdventure { min-height: 32px }
+  #readerHeader .readerActions button { min-height: 26px }
+  #readerHeader .readerUtility button,#readerHeader #reviewCurrent { min-height: 22px }
+}
 </style>
 <canvas></canvas>
-<header><button id="openAdventure" type="button">冒险</button><button id="index">☰　目录</button><span>鸿佳数学　·　三年级上册</span><button id="read">读书</button><button id="listen" aria-pressed="false">听讲</button><button id="sound" type="button">声音开</button><div id="readingProgress"><button id="howToStart" type="button" aria-label="新手指引">怎么玩</button><button type="button" id="accountEntry" hidden>我的账号</button><label id="bookProgressLabel" for="bookProgress">已答对 0 / 50 课</label><button id="medals">🏅 勋章打卡</button><progress id="bookProgress" value="0" max="50"></progress><div id="unitCheckinRow"><div id="checkinMarks" aria-label="各单元勋章"></div><button type="button" id="reviewCurrent">单元复习</button></div></div></header>
+<header id="readerHeader">
+  <div class="readerToolbar">
+    <div class="readerBrand"><strong>鸿佳数学</strong><small>三年级上册</small></div>
+    <nav class="readerActions" aria-label="阅读工具">
+      <button id="index" type="button">目录</button>
+      <button id="read" type="button" aria-pressed="false">静读</button>
+      <button id="listen" type="button" aria-pressed="false">听讲</button>
+      <button id="sound" type="button" aria-pressed="true">声音开</button>
+    </nav>
+    <button id="openAdventure" type="button">进入冒险</button>
+  </div>
+  <div id="readingProgress">
+    <div class="readerProgressStats">
+      <label id="bookProgressLabel" for="bookProgress">已答对 0 / 50 课</label>
+      <progress id="bookProgress" value="0" max="50"></progress>
+    </div>
+    <div class="readerUtility">
+      <button id="medals" type="button">勋章打卡</button>
+      <button id="howToStart" type="button" aria-label="新手指引">怎么玩</button>
+      <button id="accountEntry" type="button" hidden>我的账号</button>
+    </div>
+    <div id="unitCheckinRow"><div id="checkinMarks" aria-label="各单元勋章"></div><button type="button" id="reviewCurrent">单元复习</button></div>
+  </div>
+</header>
 <footer><div><small id="tag"></small><strong id="line"></strong></div><nav><button id="workshop" hidden></button><button id="extraPractice" type="button" hidden>加练一题</button><button id="textbookSource" type="button">看原课本</button><button id="startActivity" type="button" hidden>动手试试</button><button id="start">从头看</button><button id="demoRate" type="button" aria-label="演示倍速，点击切换">1×</button><button id="play">先停一下</button></nav><button id="showDemo" type="button" hidden>看本课演示 →</button><div id="activityPanel" hidden><p id="activityPrompt"></p><div id="activityActions"><button id="experimentEntry" type="button" hidden>换个条件</button><label id="experimentControl" hidden><span id="experimentLabel"></span><input id="experimentValue" type="range"></label><div id="predictions" hidden><button type="button"></button><button type="button"></button></div><div id="roadChoices" hidden><button>10 分</button><button>15 分</button><button>20 分</button></div><button id="advanceActivity" type="button" hidden></button><label id="compareWrap" hidden><span id="compareCaption"></span><input id="compareActivity" type="range" min="0" max="100" value="0"></label><button id="exitActivity" type="button">结束操作</button></div><span id="activityFeedback" role="status"></span></div></footer>
 <div id="quiz" hidden><button>61 秒</button><button>100 秒</button><button>140 秒</button></div>
 <div id="answerReward" role="status" hidden></div><div id="answerFireworks" aria-hidden="true" hidden></div><dialog id="unitCelebration" aria-labelledby="unitRewardTitle"><div id="rewardParticles" aria-hidden="true"></div><div class="reward-message"><h2>太棒了！</h2><p id="unitRewardTitle"></p><button id="rewardReview" type="button">复习本单元</button><button id="rewardAdventure" type="button">去冒险 ›</button><button id="closeReward" type="button">继续学习</button></div></dialog><dialog id="adventureDialog" aria-label="星光镇寻灯之旅">
@@ -2683,6 +2926,7 @@ function tick(now){if(desk.open||adventure.open){prev=now;requestAnimationFrame(
  el.disabled=selected===order(id)||wrongChoices.has(k);
  })
  $('read').textContent=reading?'返回':'静读'
+ $('read').setAttribute('aria-pressed',String(reading))
  $('play').hidden=$('start').hidden=reading
  const playAction=end?'replay':paused?'resume':'pause';
  if($('play').dataset.action!==playAction){

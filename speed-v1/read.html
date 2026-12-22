@@ -1,11 +1,11 @@
 <!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鸿佳数学 · 三年级上册</title>
 <style>body{margin:0;display:grid;min-height:100dvh;place-items:center;text-align:center;background:radial-gradient(ellipse at bottom,#235470,#101935);color:#fff2c8;font:16px system-ui}progress{width:70vw;max-width:360px;accent-color:#ffcd61;height:18px}button{display:inline-block;border:0;border-radius:24px;background:#ffc55c;padding:10px 16px;color:#403218;font:inherit;text-decoration:none;cursor:pointer}small{color:#cde5f9}button[hidden]{display:none}</style>
-<main><h1>鸿佳数学</h1><small>三年级 · 上册</small><p id="msg" role="status">小林正在整理书包…</p><progress aria-label="课本加载进度" value="0" max="2100739"></progress><p><button type="button" id="retry" hidden>重试</button></p></main>
+<main><h1>鸿佳数学</h1><small>三年级 · 上册</small><p id="msg" role="status">小林正在整理书包…</p><progress aria-label="课本加载进度" value="0" max="2108216"></progress><p><button type="button" id="retry" hidden>重试</button></p></main>
 <script>
 const bar=document.querySelector('progress');
 const message=document.getElementById('msg');
 const retry=document.getElementById('retry');
-const bookUrl=new URL('./book-v5.html',location.href);
+const bookUrl=new URL('./book-v6.html',location.href);
 const bytes=new Uint8Array(bar.max);
 const chunkSize=196608;
 const remaining=new Set();
