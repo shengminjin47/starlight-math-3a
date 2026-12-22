@@ -1,28 +1,64 @@
 <!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鸿佳数学 · 三年级上册</title>
-<style>body{margin:0;display:grid;min-height:100dvh;place-items:center;text-align:center;background:radial-gradient(ellipse at bottom,#235470,#101935);color:#fff2c8;font:16px system-ui}progress{width:70vw;max-width:360px;accent-color:#ffcd61;height:18px}button{border:0;border-radius:24px;background:#ffc55c;padding:12px 24px;color:#403218;font-size:17px}small{color:#cde5f9}</style>
-<main><div style="font-size:46px;color:#ffcd61">✦</div><h1>鸿佳数学</h1><small>三年级 · 上册</small><p id="msg">小林正在整理书包…</p><progress value="0" max="2097121"></progress><p><button hidden>继续加载</button></p></main>
+<style>body{margin:0;display:grid;min-height:100dvh;place-items:center;text-align:center;background:radial-gradient(ellipse at bottom,#235470,#101935);color:#fff2c8;font:16px system-ui}progress{width:70vw;max-width:360px;accent-color:#ffcd61;height:18px}button,a{display:inline-block;border:0;border-radius:24px;background:#ffc55c;padding:10px 16px;color:#403218;font:inherit;text-decoration:none;cursor:pointer}small{color:#cde5f9}button[hidden],a[hidden]{display:none}</style>
+<main><h1>鸿佳数学</h1><small>三年级 · 上册</small><p id="msg" role="status">小林正在整理书包…</p><progress aria-label="课本加载进度" value="0" max="2100663"></progress><p><button type="button" id="retry" hidden>继续加载</button> <a id="direct" href="./book-v4.html" hidden>直接打开</a></p></main>
 <script>
-const bar=document.querySelector('progress'),msg=document.querySelector('#msg'),retry=document.querySelector('button'), data=new Uint8Array(bar.max),missing=new Set();
-for(let i=0;i<data.length;i+=196608)missing.add(i);
+const bar=document.querySelector('progress');
+const message=document.getElementById('msg');
+const retry=document.getElementById('retry');
+const direct=document.getElementById('direct');
+const bytes=new Uint8Array(bar.max);
+const chunkSize=196608;
+const remaining=new Set();
+for(let start=0;start<bytes.length;start+=chunkSize)remaining.add(start);
+
 async function load(){
-retry.hidden=true;
-const queue=[...missing];
-async function pull(){
-while(queue.length){
-const i=queue.shift(),end=Math.min(i+196608,data.length),c=new AbortController(),tm=setTimeout(()=>c.abort(),35000);
-try{
-const r=await fetch('./book-v3.html',{headers:{Range:'bytes='+i+'-'+(end-1)},signal:c.signal});
-if(r.status!==206)throw Error();
-const b=new Uint8Array(await r.arrayBuffer());if(b.length!==end-i)throw Error();
-data.set(b,i);missing.delete(i);bar.value+=b.length;
-msg.textContent='正在打开课本 · '+Math.floor(bar.value/bar.max*100)+'%';
-}catch{}finally{clearTimeout(tm)}
-}}
-for(let j=0;j<3&&missing.size;j++){
-await Promise.all(Array.from({length:8},pull));queue.push(...missing)
+ retry.hidden=true;
+ direct.hidden=true;
+ const pending=[...remaining];
+ const controller=new AbortController();
+ let useDirect=false;
+ function fallback(){
+  if(useDirect)return;
+  useDirect=true;
+  controller.abort();
+  location.replace(direct.href);
+ }
+ async function pull(){
+  while(!useDirect&&pending.length){
+   const start=pending.shift(),end=Math.min(start+chunkSize,bytes.length)-1;
+   const request=new AbortController();
+   const abort=()=>request.abort();
+   controller.signal.addEventListener('abort',abort,{once:true});
+   const timeLimit=setTimeout(abort,16000);
+   try{
+    const result=await fetch(direct.href,{headers:{Range:'bytes='+start+'-'+end},signal:request.signal});
+    if(result.status===200||result.status===416){fallback();return}
+    if(result.status!==206)continue;
+    if(result.headers.get('Content-Range')!=='bytes '+start+'-'+end+'/'+bytes.length){fallback();return}
+    const part=new Uint8Array(await result.arrayBuffer());
+    if(part.length!==end-start+1)continue;
+    bytes.set(part,start);
+    remaining.delete(start);
+    bar.value+=part.length;
+    message.textContent='正在打开课本 · '+Math.floor(bar.value/bar.max*100)+'%';
+   }catch{}finally{
+    clearTimeout(timeLimit);
+    controller.signal.removeEventListener('abort',abort);
+   }
+  }
+ }
+ await Promise.all(Array.from({length:8},pull));
+ if(useDirect)return;
+ if(remaining.size){
+  message.textContent='网络有点慢，已保留加载进度。';
+  retry.hidden=direct.hidden=false;
+  return;
+ }
+ document.open();
+ document.write(new TextDecoder().decode(bytes));
+ document.close();
 }
-if(missing.size){msg.textContent='网络有点慢，已保留加载进度';retry.hidden=false;return}
-document.open();document.write(new TextDecoder().decode(data));document.close()
-}
-retry.onclick=load;load().catch(()=>location.replace('./book-v3.html'))
-</script></html>
+retry.onclick=load;
+load().catch(()=>location.replace(direct.href));
+</script>
+</html>
